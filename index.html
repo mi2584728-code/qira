@@ -1465,7 +1465,7 @@ body.dark .srv-note.warn{background:#3A2A10;color:#F3D08A;border-color:#6B4E1E}
   <div class="foot-inner">
     <p><strong>قِرا</strong> — فحص مبدئي لمهارات القراءة الجهرية بالعربية. النتائج مؤشرات للتوثيق والتوجيه وليست تشخيصًا طبيًا أو تقييمًا نفسيًا.</p>
     <p class="tiny">الصوت مش بيترفع على سيرفرات قِرا ومش بيتخزن عندنا. التحويل من صوت لنص بيتم بخدمة التحويل الصوتي اللي في متصفحك، وممكن المتصفح يبعت الصوت لخدمته هو، والتحويل محتاج إنترنت. صفحات الموقع نفسها شغالة أوفلاين بعد أول زيارة.</p>
-    <p class="tiny">وضع الضيف: كل الفحوص والفصول على الجهاز ده بس — مفيش حاجة بتترفع. الحساب على السيرفر لسه مش متفعّل في النسخة دي.</p>
+    <p class="tiny">حساب المدرس وفحوصه المسجّلة بتتحفظ على السيرفر؛ بيانات الضيف والفصول التجريبية بتفضل على الجهاز.</p>
   </div>
 </footer>
 
@@ -4147,6 +4147,7 @@ window.QiraAPI = (function () {
     window.QiraAPI.rows().then(function (rows) {
       srvRows = rows || [];
       srvStatus = "ok";
+      serverNote();
       if (srvRows.length) window.QiraApp.go("#/school");
     }).catch(function () {
       srvStatus = "offline";
@@ -4160,7 +4161,10 @@ window.QiraAPI = (function () {
     if (!window.QiraAPI || !window.QiraAPI.signedIn()) return;
     var el = document.getElementById("srvNote");
     if (!el) return;
-    if (srvStatus === "ok") {
+    if (srvStatus === "ok" && srvRows.length === 0) {
+      el.className = "srv-note";
+      el.textContent = "لسه مفيش بيانات على السيرفر للحساب ده؛ اللي ظاهر بيانات تجريبية محفوظة على الجهاز.";
+    } else if (srvStatus === "ok") {
       el.className = "srv-note ok";
       el.textContent = "متزامن مع السيرفر: " + srvRows.length + " طالب من حساب المدرس" + (window.QiraAPI.user() && window.QiraAPI.user().email ? " (" + window.QiraAPI.user().email + ")" : "") + ".";
     } else if (srvStatus === "offline") {
