@@ -1206,6 +1206,83 @@ html[dir="ltr"] .live-mark{inset-inline-start:auto!important;inset-inline-end:au
 .cert-form-row{display:flex;gap:10px;flex-wrap:wrap}
 .cert-form-row .input{max-width:240px}
 
+/* حركة الهيرو */
+.hero-read-wrap{margin-top:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hero-read-label{font-size:12.4px;color:#8B97AB}
+.hero-read{display:flex;flex-wrap:wrap;gap:7px;direction:rtl}
+.hero-read span{
+  font-family:var(--font-display);font-size:15px;padding:3px 8px;border-radius:8px;
+  background:rgba(255,255,255,.06);color:#B9C3D4;transition:background .25s var(--ease),color .25s var(--ease),transform .25s var(--ease);
+}
+.hero-read span.on{background:rgba(53,196,172,.16);color:#8FE6D6}
+.hero-read span.now{background:var(--gold-2);color:#0A1526;transform:translateY(-1px)}
+.lib-lang{font-size:10.6px;font-weight:700;letter-spacing:.04em;color:var(--blue);background:var(--blue-soft);padding:2px 7px;border-radius:999px}
+.lib-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media (prefers-reduced-motion: reduce){ .hero-read span{transition:none} }
+
+/* ============================================================
+   الطبقة الحركية — إحساس سينمائي خفيف (CSS transforms فقط)
+   ============================================================ */
+
+/* شريط تقدم القراءة */
+.scroll-progress{
+  position:fixed;inset-inline:0;top:0;height:2px;z-index:220;width:0;
+  background:linear-gradient(90deg,var(--gold-2),var(--teal));
+  transition:width .12s linear;pointer-events:none;
+}
+
+/* دخول الصفحات */
+#app > section, #app > div{animation:qiraPageIn .5s var(--ease-out) both}
+@keyframes qiraPageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* هالة متحركة في الهيرو */
+.hero-home{position:relative;overflow:hidden}
+.hero-home::before,.hero-home::after{
+  content:"";position:absolute;border-radius:50%;pointer-events:none;filter:blur(70px);opacity:.5;
+}
+.hero-home::before{
+  width:520px;height:520px;inset-inline-end:-140px;top:-180px;
+  background:radial-gradient(circle,rgba(229,180,85,.35),transparent 65%);
+  animation:qiraGlowA 16s ease-in-out infinite alternate;
+}
+.hero-home::after{
+  width:460px;height:460px;inset-inline-start:-120px;bottom:-220px;
+  background:radial-gradient(circle,rgba(79,210,184,.28),transparent 65%);
+  animation:qiraGlowB 19s ease-in-out infinite alternate;
+}
+@keyframes qiraGlowA{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-40px,30px,0) scale(1.12)}}
+@keyframes qiraGlowB{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(50px,-24px,0) scale(1.08)}}
+
+/* تدرّج لوني على كلمة مفتاحية */
+.grad-gold{color:var(--gold-2)}
+html[data-theme="dark"] .grad-gold{color:var(--gold)}
+
+/* تفاعل الكروت */
+.card,.lib-card,.price,.top-card,.stat{will-change:transform}
+.card:hover,.lib-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-2);border-color:var(--line-2)}
+.card:active,.lib-card:active{transform:translateY(-1px) scale(.997)}
+
+/* تفاعل الأزرار */
+.btn{transition:transform .16s var(--ease),box-shadow .16s var(--ease),background .16s var(--ease),border-color .16s var(--ease)}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-primary,.btn-gold{position:relative;overflow:hidden}
+.btn-primary::after,.btn-gold::after{
+  content:"";position:absolute;inset:0;transform:translateX(-120%);
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);
+  transition:transform .6s var(--ease);pointer-events:none;
+}
+.btn-primary:hover::after,.btn-gold:hover::after{transform:translateX(120%)}
+
+/* أرقام العدّ */
+.stat .v{font-variant-numeric:tabular-nums}
+
+@media (prefers-reduced-motion: reduce){
+  #app > section, #app > div{animation:none}
+  .hero-home::before,.hero-home::after{animation:none}
+  .btn-primary::after,.btn-gold::after{display:none}
+  .card:hover,.lib-card:hover{transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -1369,6 +1446,60 @@ window.PASSAGES = [
       { q: "كم خطوة اتفق عليها أهل القرية؟", o: ["اثنتين", "ثلاثًا", "أربعًا"], a: 1 },
       { q: "ماذا حدث بعد سنتين؟", o: ["جفّ النهر", "هاجرت الأسماك", "رجع لون الماء إلى الأزرق"], a: 2 }
     ]
+  },
+  {
+    id: "hisan", title: "الحِصانُ الأَبْيَض", band: "3-4", kind: "قصة",
+    text: "في مَزْرَعَةٍ صَغيرَةٍ حِصانٌ أَبْيَضُ اسْمُهُ لُؤَي. كُلَّ صَباحٍ يَجْري في المَرْجِ الأَخْضَرِ مَعَ أَصْدِقائِهِ. ذاتَ يَوْمٍ وَجَدَ طِفْلًا صَغيرًا يَبْكي عَلى السِّياجِ. كانَ الطِّفْلُ قَدْ أَضاعَ كُرَتَهُ في الوَحْلِ. نَزَلَ لُؤَي عَلى رُكْبَتَيْهِ وسَحَبَ الكُرَةَ بِسِنِّهِ، ثُمَّ دَفَعَها إلى الطِّفْلِ. ضَحِكَ الطِّفْلُ وَقالَ: شُكْرًا يا لُؤَي. وَمِنْ يَوْمِها صارَ لِلُؤَي صَديقٌ جَديدٌ يَزورُهُ كُلَّ جُمُعَةٍ.",
+    qs: [
+      { q: "أين كان الحصان يركض كل صباح؟", o: ["في المرج الأخضر", "في السوق", "داخل البيت"], a: 0 },
+      { q: "ماذا كان يفعل الطفل عند السياج؟", o: ["ينام", "يبكي", "يأكل"], a: 1 },
+      { q: "كيف سحب الحصان الكرة؟", o: ["بيديه", "بقدميه", "بسنّه"], a: 2 }
+    ]
+  },
+  {
+    id: "shajara", title: "بَيْتٌ عَلى الشَّجَرَة", band: "5-6", kind: "قصة",
+    text: "قَرَّرَ سامي وَأُخْتُهُ نُور أَنْ يَبْنِيا بَيْتًا صَغيرًا عَلى الشَّجَرَةِ الكَبيرَةِ في حَديقَةِ جَدِّهِما. جَمَعا خَشَبًا قَديمًا وَمَساميرَ وَحَبْلًا، وَطَلَبا مِنَ الجَدِّ أَنْ يُساعِدَهُما. في أَوَّلِ مُحاوَلَةٍ مالَ الخَشَبُ فَسَقَطَ. لَمْ يَتَضايَقا؛ رَسَما خُطَّةً عَلى الوَرَقِ، وَقَرَّرا أَنْ يَبْدَآ بِأَرْبَعَةِ أَعْمِدَةٍ ثابِتَةٍ قَبْلَ الأَرْضِيَّةِ. بَعْدَ ثَلاثَةِ أَيّامٍ صارَ لَهُما بَيْتٌ صَغيرٌ يَجْلِسانِ فيهِ ويَقْرَآنِ القِصَصَ.",
+    qs: [
+      { q: "أين قرّر سامي ونور أن يبنيا البيت؟", o: ["على الشجرة الكبيرة", "في المدرسة", "فوق السطح"], a: 0 },
+      { q: "ماذا حدث في أول محاولة؟", o: ["نجحا فورًا", "مال الخشب وسقط", "بدأ المطر"], a: 1 },
+      { q: "بماذا بدآ بعد رسم الخطة؟", o: ["بالسقف", "بالباب", "بأربعة أعمدة ثابتة"], a: 2 }
+    ]
+  },
+  {
+    id: "riyah", title: "الرِّياحُ تَصْنَعُ الكَهْرَباء", band: "7-9", kind: "معلومات",
+    text: "تَدورُ عَنَفاتُ الرِّياحِ بِبُطْءٍ في الأَيّامِ الهادِئَةِ، وَبِسُرْعَةٍ عِنْدَما تَشْتَدُّ الرِّيحُ. كُلَّما دَارَتِ الشَّفَراتُ حَوَّلَ المُوَلِّدُ الحَرَكَةَ إلى كَهْرَباءَ، ثُمَّ تَنْتَقِلُ في أَسْلاكٍ إلى البُيوتِ والمَصانِعِ. مُشْكِلَةُ الرِّياحِ أَنَّها لا تَهُبُّ بِوَتيرَةٍ ثابِتَةٍ؛ فَفي بَعْضِ الأَيّامِ تُنْتِجُ أَكْثَرَ مِمّا يَحْتاجُهُ الناسُ، وَفي أَيّامٍ أُخْرى تَقِلُّ. لِذَلِكَ تُبْنى بَطارِيّاتُ تَخْزينٍ كَبيرَةٌ تَحْفَظُ الفائِضَ لِساعاتِ الذُّرْوَةِ، وَتُضافُ مَصادِرُ أُخْرى مِثْلُ الشَّمْسِ لِتَكْميلِ النَّقْصِ.",
+    qs: [
+      { q: "ماذا يحوّل المولّد عندما تدور الشفرات؟", o: ["الحركة إلى كهرباء", "الماء إلى بخار", "الصوت إلى حرارة"], a: 0 },
+      { q: "ما المشكلة المذكورة في النص عن الرياح؟", o: ["أنها ملوّثة", "أنها لا تهبّ بوتيرة ثابتة", "أنها غالية جدًا"], a: 1 },
+      { q: "لماذا تُبنى بطاريات تخزين كبيرة؟", o: ["لتحريك الشفرات", "لتنقية الهواء", "لحفظ الفائض لساعات الذروة"], a: 2 }
+    ]
+  },
+  {
+    id: "kitab", title: "الكِتابُ الَّذي سافَر", band: "7-9", kind: "قصة",
+    text: "تَرَكَتْ هِنْدُ كِتابَها عَلى مَقْعَدِ القِطارِ، وَلَمْ تَنْتَبِهْ إِلّا بَعْدَ أَنْ أَغْلَقَتِ الأَبْوابُ. حَزِنَتْ كَثيرًا لِأَنَّ في آخِرِهِ وَرَقَةً كَتَبَتْ فيها أَسْماءَ كُتُبٍ تُريدُ قِراءَتَها. بَعْدَ أُسْبوعَيْنِ وَصَلَتْها رِسالَةٌ مِنْ شابٍّ مِنْ مَدينَةٍ أُخْرى: وَجَدْتُ كِتابَكِ، وَقَرَأْتُهُ في ثَلاثَةِ أَيّامٍ، وَأَضَفْتُ إِلى وَرَقَتِكِ ثَلاثَةَ كُتُبٍ أُحِبُّها. أَرْسَلَتْ لَهُ هِنْدُ شُكْرَها، وَصارَ الكِتابُ يُسافِرُ بَيْنَهُما بَيْنَ الحينِ وَالآخَرِ، وَكُلُّ واحِدٍ يُضيفُ سَطْرًا جَديدًا.",
+    qs: [
+      { q: "أين نسيت هند كتابها؟", o: ["في المدرسة", "على مقعد القطار", "في المكتبة"], a: 1 },
+      { q: "ماذا كان مكتوبًا في آخر الكتاب؟", o: ["أسماء كتب تريد قراءتها", "عنوان بيتها", "رقم هاتفها"], a: 0 },
+      { q: "ماذا فعل الشاب بعد أن قرأ الكتاب؟", o: ["أعاده بالبريد فقط", "رماه", "أضاف ثلاثة كتب يحبها إلى ورقتها"], a: 2 }
+    ]
+  },
+  {
+    id: "kite", title: "The Lost Kite", band: "3-4", kind: "story", lang: "en",
+    text: "Sara took her red kite to the park. The wind was strong, so the kite flew high over the trees. Then the string broke, and the kite fell into a tall tree. Sara felt sad. Her friend Omar brought a long stick, and together they pulled the kite down. It was torn in one corner, but it could still fly. They ran home to fix it with tape.",
+    qs: [
+      { q: "What colour was the kite?", o: ["Red", "Blue", "Green"], a: 0 },
+      { q: "Where did the kite fall?", o: ["Into a river", "Into a tall tree", "Onto a roof"], a: 1 },
+      { q: "What did Omar bring?", o: ["A ladder", "A new kite", "A long stick"], a: 2 }
+    ]
+  },
+  {
+    id: "bees", title: "Why Bees Matter", band: "5-6", kind: "nonfiction", lang: "en",
+    text: "Bees do more than make honey. As they move from flower to flower, they carry pollen, and that helps plants make fruit and seeds. Many of the foods we eat every day depend on this work, including apples, cucumbers and almonds. In recent years, bees in many countries have been dying in large numbers. Farmers now plant wild flowers near their fields and use fewer chemicals, because a field without bees gives a much smaller crop.",
+    qs: [
+      { q: "What do bees carry from flower to flower?", o: ["Pollen", "Water", "Seeds"], a: 0 },
+      { q: "Which food is mentioned as depending on bees?", o: ["Rice", "Apples", "Bread"], a: 1 },
+      { q: "What do farmers do to help bees?", o: ["Use more chemicals", "Build taller fences", "Plant wild flowers near their fields"], a: 2 }
+    ]
   }
 ];
 
@@ -1389,7 +1520,8 @@ window.PASSAGES = [
       .replace(/ة/g, "ه")
       .replace(/ؤ/g, "و")
       .replace(/ئ/g, "ي")
-      .replace(/[^\u0621-\u064A]/g, "")
+      .replace(/[^\u0621-\u064Aa-zA-Z]/g, "")
+      .toLowerCase()
       .trim();
   }
 
@@ -2480,6 +2612,47 @@ window.PASSAGES = [
     });
   }, FLAT ? 200 : 5000);
 
+
+  /* ---------- حركة الهيرو: كلمات بتتقرأ واحدة واحدة ---------- */
+  (function heroRead() {
+    var host = document.getElementById("heroRead");
+    if (!host || reduce) return;
+    var words = host.querySelectorAll("span");
+    if (!words.length) return;
+    var i = 0;
+    function step() {
+      words.forEach(function (w, k) { w.className = k < i ? "on" : k === i ? "now" : ""; });
+      i++;
+      if (i > words.length) {
+        setTimeout(function () { i = 0; step(); }, 1400);
+        return;
+      }
+      setTimeout(step, 260);
+    }
+    step();
+  })();
+
+
+  /* ---------- شريط تقدم القراءة ---------- */
+  (function scrollProgress() {
+    if (document.querySelector(".scroll-progress")) return;
+    var bar = document.createElement("div");
+    bar.className = "scroll-progress";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+    var raf = 0;
+    function paint() {
+      raf = 0;
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0;
+      bar.style.width = pct + "%";
+    }
+    window.addEventListener("scroll", function () {
+      if (!raf) raf = requestAnimationFrame(paint);
+    }, { passive: true });
+    paint();
+  })();
+
 })();
 
 </script>
@@ -3061,7 +3234,7 @@ window.PASSAGES = [
         '<div class="hero-grid" style="max-width:1120px;margin:0 auto;padding:0 22px">' +
           "<div>" +
             '<span class="pill dot reveal">فحص مبدئي · دقيقة قراءة · بالعربي</span>' +
-            '<h1 class="reveal-2" style="margin-top:20px">اعرف مستوى قراءة طفلك<br>قبل ما المشكلة تكبر</h1>' +
+            '<h1 class="reveal-2" style="margin-top:20px">اعرف مستوى <span class="grad-gold">قراءة طفلك</span><br>قبل ما المشكلة تكبر</h1>' +
             '<p class="lead reveal-3">الطفل يقرأ نصًا قصيرًا بصوت عالٍ، ويُخرج قِرا تقريرًا في ثوانٍ: دقة القراءة، والسرعة، والفهم، والحروف التي يخلط بينها، ومؤشر مبدئي للتوجيه — تقرير لولي الأمر وتقرير للمدرسة.</p>' +
             '<div class="hero-actions reveal-4">' +
               '<button class="btn btn-gold" data-go="start">ابدأ الفحص</button>' +
@@ -3073,6 +3246,10 @@ window.PASSAGES = [
               "<span>◆ <b>٣</b> أسئلة فهم بعد كل نص</span>" +
               "<span>◆ الصوت مش بيتخزن عندنا</span>" +
             "</div>" +
+            '<div class="hero-read-wrap reveal-4"><span class="hero-read-label">القراءة بتتسجّل كلمة كلمة:</span>' +
+              '<div class="hero-read" id="heroRead" aria-hidden="true">' +
+                '<span>الوَلَدُ</span><span>يَقْرَأُ</span><span>بِصَوْتٍ</span><span>عالٍ</span><span>كُلَّ</span><span>يَوْمٍ</span>' +
+              "</div></div>" +
           "</div>" +
           '<div class="preview reveal-3">' +
             '<div class="preview-top"><span class="who">تقرير فحص · الصف الثالث</span><span class="tag mid">مؤشر متوسط</span></div>' +
@@ -3104,10 +3281,6 @@ window.PASSAGES = [
         '<div class="strip-item"><div class="v">20%</div><div class="k">من الأطفال عندهم صعوبة قراءة (ديسلكسيا)</div></div>' +
         '<div class="strip-item"><div class="v">دقيقة</div><div class="k">وقت الفحص — بدون ورق ولا انتظار</div></div>' +
       "</div></div>" +
-
-      '<section class="section" style="padding-top:26px;padding-bottom:0">' +
-        (window.QiraHabits ? window.QiraHabits.card() : "") +
-      "</section>" +
 
       '<section class="section" style="padding-top:26px;padding-bottom:0">' +
         (window.QiraHabits ? window.QiraHabits.card() : "") +
@@ -3147,22 +3320,30 @@ window.PASSAGES = [
   /* ================= المكتبة ================= */
   function library() {
     setNav("library");
-    var bands = ["1-2", "3-4", "5-6", "7-9"];
+    var en = window.PASSAGES.filter(function (p) { return p.lang === "en"; }).length;
     var cards = window.PASSAGES.map(function (p) {
       var wc = p.text.split(/\s+/).length;
-      return '<button class="lib-card reveal" data-passage="' + p.id + '">' +
-        '<div class="lib-meta"><span class="lib-band">' + BAND_LABEL[p.band] + '</span><span class="lib-kind">' + (p.kind || "نص") + "</span></div>" +
-        "<h2 class=\"h3\">" + esc(p.title) + "</h2>" +
-        '<p class="muted">' + wc + " كلمة · " + (p.qs ? p.qs.length : 0) + " أسئلة فهم</p>" +
-        "</button>";
+      var isEn = p.lang === "en";
+      return '<div class="lib-card reveal">' +
+        '<div class="lib-meta"><span class="lib-band">' + BAND_LABEL[p.band] + "</span>" +
+        '<span class="lib-kind">' + (p.kind || "نص") + "</span>" +
+        (isEn ? '<span class="lib-lang">English</span>' : "") + "</div>" +
+        '<h2 class="h3"' + (isEn ? ' dir="ltr" style="text-align:right"' : "") + ">" + esc(p.title) + "</h2>" +
+        '<p class="muted">' + wc + (isEn ? " words" : " كلمة") + " · " + (p.qs ? p.qs.length : 0) + " أسئلة فهم</p>" +
+        '<div class="lib-actions">' +
+          '<button class="btn btn-ghost btn-sm" data-passage="' + p.id + '">ابدأ الفحص</button>' +
+          '<button class="btn btn-quiet btn-sm" data-listen="' + p.id + '">اسمع النص</button>' +
+        "</div></div>";
     }).join("");
 
     app.innerHTML =
       '<section class="hero" style="padding-bottom:0"><span class="pill">مكتبة النصوص</span>' +
       "<h1 style='margin-top:16px'>اختار النص المناسب</h1>" +
-      '<p class="lead">' + window.PASSAGES.length + " نصًا مشكولًا بالكامل، لكل نص أسئلة فهم. اضغط على النص وابدأ الفحص فورًا.</p></section>" +
+      '<p class="lead">' + window.PASSAGES.length + " نصًا، لكل نص أسئلة فهم: " +
+        (window.PASSAGES.length - en) + " بالعربي مشكول بالكامل، و" + en + " بالإنجليزي. اضغط على النص وابدأ الفحص فورًا.</p></section>" +
       '<section class="section" style="padding-top:26px"><div class="lib-grid">' + cards + "</div>" +
-      '<div class="notice" style="margin-top:22px">هذه نماذج للديمو. النسخة الكاملة تضيف نصوص المنهج و٣٠٠ نص بمستويات مختلفة.</div>' +
+      '<div class="notice" style="margin-top:22px">الصوت بيتولد من خدمة النطق اللي جوه المتصفح، وممكن يحتاج إنترنت. مفيش تسجيل صوت بيترفع على سيرفرات قِرا ولا بيتخزن عندنا.</div>' +
+      '<div class="notice" style="margin-top:10px">هذه نماذج للديمو. النسخة الكاملة تضيف نصوص المنهج و٣٠٠ نص بمستويات مختلفة.</div>' +
       "</section>";
   }
 
@@ -3267,6 +3448,20 @@ window.PASSAGES = [
     if (pt) { e.preventDefault(); window.QiraPitch.start(); return; }
     var d = e.target.closest("[data-demo]");
     if (d) { e.preventDefault(); window.QiraReader.demo(d.getAttribute("data-demo")); return; }
+    var ls = e.target.closest("[data-listen]");
+    if (ls) {
+      e.preventDefault();
+      var pid = ls.getAttribute("data-listen");
+      var ps = window.PASSAGES.filter(function (x) { return x.id === pid; })[0];
+      if (!ps) return;
+      if (!window.QiraExtras.ttsAvailable()) { alert("المتصفح ده مش بيدعم النطق."); return; }
+      if (ls.getAttribute("data-on") === "1") {
+        window.QiraExtras.stopSpeak(); ls.setAttribute("data-on", "0"); ls.textContent = "اسمع النص"; return;
+      }
+      window.QiraExtras.speak(ps.text, ps.lang === "en" ? "en-US" : "ar-EG");
+      ls.setAttribute("data-on", "1"); ls.textContent = "إيقاف";
+      return;
+    }
     var p = e.target.closest("[data-passage]");
     if (p) {
       e.preventDefault();
@@ -3883,7 +4078,7 @@ window.PASSAGES = [
   "use strict";
 
   var E = window.QiraEngine;
-  var rec = null, recording = false, startedAt = 0, timer = null;
+  var rec = null, recording = false, startedAt = 0, timer = null, curLang = "ar-EG";
   var words = [], spans = [], restarts = 0, tashkeel = true;
 
   function A() { return window.QiraApp; }
@@ -3946,6 +4141,7 @@ window.PASSAGES = [
     var st = state();
     var p = (st.passageId && window.PASSAGES.filter(function (x) { return x.id === st.passageId; })[0]) || A().passageFor(st.band);
     st.passageId = p.id;
+    curLang = p.lang === "en" ? "en-US" : st.lang;
     words = E.preparePassage(p.text);
     tashkeel = true;
 
@@ -3956,6 +4152,7 @@ window.PASSAGES = [
     document.getElementById("app").innerHTML =
       '<div class="reader-head"><div><div class="who">' +
         (st.name ? "الطفل: <b>" + esc(st.name) + "</b> · " : "") + BANDS()[st.band] + " · " + words.length + " كلمة" +
+        (p.lang === "en" ? ' · <span class="tag low">English</span>' : "") +
         '</div><h2>' + esc(p.title) + "</h2></div>" +
         '<div class="reader-tools">' +
           '<button class="btn btn-ghost btn-sm" id="tashkeelBtn">إخفاء التشكيل</button>' +
@@ -3992,7 +4189,7 @@ window.PASSAGES = [
       if (this.getAttribute("data-on") === "1") {
         window.QiraExtras.stopSpeak(); this.setAttribute("data-on", "0"); this.textContent = "اسمع النص";
       } else {
-        window.QiraExtras.speak(p.text, st.lang);
+        window.QiraExtras.speak(p.text, curLang);
         this.setAttribute("data-on", "1"); this.textContent = "إيقاف";
       }
     });
@@ -4036,7 +4233,7 @@ window.PASSAGES = [
     var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) return;
     rec = new SR();
-    rec.lang = state().lang;
+    rec.lang = curLang;
     rec.continuous = true;
     rec.interimResults = true;
     rec.maxAlternatives = 1;
