@@ -1283,6 +1283,106 @@ html[data-theme="dark"] .grad-gold{color:var(--gold)}
   .card:hover,.lib-card:hover{transform:none}
 }
 
+/* الشريط العلوي على الموبايل: صف واحد بيسحب بدل ٣ صفوف */
+@media (max-width:760px){
+  .topbar-inner{flex-wrap:nowrap;gap:10px;padding:10px 14px;align-items:center}
+  .topbar .nav{
+    flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:4px;
+    scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;
+    padding-bottom:2px;margin-inline-start:0;flex:1 1 auto;min-width:0;
+  }
+  .topbar .nav::-webkit-scrollbar{display:none}
+  .topbar .nav a{flex:0 0 auto}
+  .topbar-tools{flex:0 0 auto}
+  .nav-cta{display:none}
+}
+
+/* ============================================================
+   بوابة الدخول — مشهد الكتاب
+   ============================================================ */
+.gw{
+  min-height:calc(100vh - 70px);display:grid;grid-template-columns:1.05fr .95fr;
+  background:radial-gradient(120% 90% at 50% 0%,#0E1C30 0%,#0A1526 55%,#070F1B 100%);
+  color:#EDF1F8;overflow:hidden;position:relative;
+}
+.gw-stage{position:relative;display:grid;place-items:center;padding:40px 20px}
+.gw-glow{
+  position:absolute;width:560px;height:560px;border-radius:50%;filter:blur(80px);
+  background:radial-gradient(circle,rgba(229,180,85,.05),transparent 68%);
+  transition:background 1.6s var(--ease),transform 1.6s var(--ease);transform:scale(.6);
+}
+.gw.lit .gw-glow{background:radial-gradient(circle,rgba(229,180,85,.34),transparent 70%);transform:scale(1)}
+.gw-book{position:relative;width:min(520px,92%);transform:translateY(6px) scale(.97);transition:transform 1.2s var(--ease)}
+.gw.lit .gw-book{transform:translateY(0) scale(1)}
+.gw-book-svg{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 40px rgba(0,0,0,.55))}
+.gw-cover{transition:transform 1.15s var(--ease),opacity 1.15s var(--ease);transform-origin:160px 110px}
+.gw-cover-l{transform:rotateY(0deg)}
+.gw-cover-r{transform:rotateY(0deg)}
+.gw.lit .gw-cover-l{transform:rotateY(-118deg) translateX(-6px);opacity:.85}
+.gw.lit .gw-cover-r{transform:rotateY(118deg) translateX(6px);opacity:.85}
+.gw-pages{opacity:0;transform:scale(.96);transform-origin:160px 110px;transition:opacity .9s var(--ease) .25s,transform .9s var(--ease) .25s}
+.gw.lit .gw-pages{opacity:1;transform:scale(1)}
+.gw-beam{
+  position:absolute;left:50%;top:34%;width:70%;height:70%;transform:translateX(-50%) scaleY(.2);
+  transform-origin:top center;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,rgba(255,240,205,.55),rgba(229,180,85,.12) 45%,transparent 78%);
+  filter:blur(22px);transition:opacity 1.2s var(--ease) .3s,transform 1.4s var(--ease) .3s;
+  clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);
+}
+.gw.lit .gw-beam{opacity:.75;transform:translateX(-50%) scaleY(1)}
+.gw-letters{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.gw-letter{
+  position:absolute;left:50%;top:42%;font-family:var(--font-display);font-size:19px;color:#FFE9BC;
+  opacity:0;text-shadow:0 0 18px rgba(255,214,140,.55);
+}
+.gw.lit:not(.calm) .gw-letter{animation:gwRise 2.6s var(--ease) calc(.5s + var(--i) * .09s) 1 both}
+@keyframes gwRise{
+  0%{opacity:0;transform:translate(-50%,10px) scale(.9)}
+  22%{opacity:.95}
+  100%{opacity:0;transform:translate(calc(-50% + (var(--i) - 6) * 9px),-150px) scale(1.06)}
+}
+.gw-panel{
+  position:relative;padding:46px clamp(22px,4vw,56px);display:flex;flex-direction:column;justify-content:center;
+  background:linear-gradient(180deg,rgba(10,21,38,.55),rgba(10,21,38,.86));
+  border-inline-start:1px solid rgba(255,255,255,.07);
+  opacity:0;filter:blur(6px);transform:translateY(10px);
+  transition:opacity 1s var(--ease) .55s,filter 1s var(--ease) .55s,transform 1s var(--ease) .55s;
+}
+.gw.lit .gw-panel{opacity:1;filter:none;transform:none}
+.gw.static .gw-panel{opacity:1;filter:none;transform:none}
+.gw-brand{margin-bottom:14px}
+.gw-mark{font-family:var(--font-display);font-weight:700;color:var(--gold-2);letter-spacing:.04em}
+.gw-title{font-family:var(--font-display);font-size:clamp(26px,3.4vw,38px);margin:0 0 6px;color:#fff}
+.gw-sub{color:#9FB0C8;margin:0 0 20px;font-size:15px}
+.gw-roles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.gw-role{
+  appearance:none;text-align:start;cursor:pointer;font-family:inherit;color:#D6DEEE;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px 14px;
+  transition:border-color .2s var(--ease),background .2s var(--ease),transform .2s var(--ease);
+}
+.gw-role b{display:block;font-size:14.5px}
+.gw-role span{display:block;font-size:11.8px;color:#8FA0B8;margin-top:2px}
+.gw-role:hover{transform:translateY(-1px);border-color:rgba(229,180,85,.5)}
+.gw-role.on{border-color:var(--gold-2);background:rgba(229,180,85,.12)}
+.gw-role:focus-visible{outline:3px solid var(--gold-2);outline-offset:2px}
+.gw-form{display:grid;gap:8px}
+.gw-form label{font-size:12.6px;color:#A9B8CD;margin-top:6px}
+.gw-form .input{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:#fff}
+.gw-form .input:focus{border-color:var(--gold-2);background:rgba(255,255,255,.08)}
+.gw-row{margin-top:10px}
+.gw-guest{margin-top:14px}
+.gw-note{margin-top:10px;color:#8FA0B8}
+@media (max-width:900px){
+  .gw{grid-template-columns:1fr}
+  .gw-stage{padding:26px 16px 0}
+  .gw-book{width:min(380px,88%)}
+  .gw-panel{border-inline-start:none;border-top:1px solid rgba(255,255,255,.07);padding:26px 20px 34px}
+}
+@media (prefers-reduced-motion: reduce){
+  .gw-book,.gw-cover,.gw-pages,.gw-beam,.gw-panel,.gw-glow{transition:none!important}
+  .gw-letter{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -1306,6 +1406,7 @@ html[data-theme="dark"] .grad-gold{color:var(--gold)}
       <a href="#/children" data-nav="children">أطفالي</a>
       <a href="#/about" data-nav="about">عن الفحص</a>
       <a href="#/pitch" class="nav-cta">جولة ٩٠ ثانية</a>
+      <a href="#/login" data-nav="login" class="nav-login">دخول</a>
     </nav>
     <div class="topbar-tools">
       <button class="tool-btn" id="langBtn" type="button" aria-label="Switch interface to English" title="English interface">EN</button>
@@ -3069,6 +3170,127 @@ window.PASSAGES = [
 
 </script>
 <script>
+/* gateway.js */
+/* بوابة الدخول — مشهد الكتاب اللي بيتفتح ونور بيطلع منه (CSS/SVG فقط) */
+(function () {
+  "use strict";
+
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function letters() {
+    var out = "";
+    var chars = ["ا", "ق", "ر", "أ", "ب", "ت", "ن", "م", "س", "ل", "ح", "ع"];
+    for (var i = 0; i < 12; i++) {
+      out += '<span class="gw-letter" style="--i:' + i + '">' + chars[i % chars.length] + "</span>";
+    }
+    return out;
+  }
+
+  function view() {
+    var app = document.getElementById("app");
+    document.body.classList.add("gateway-on");
+    app.innerHTML =
+      '<div class="gw" id="gw">' +
+        '<div class="gw-stage" aria-hidden="true">' +
+          '<div class="gw-glow"></div>' +
+          '<div class="gw-book" id="gwBook">' +
+            '<svg viewBox="0 0 320 200" class="gw-book-svg" role="presentation">' +
+              '<defs>' +
+                '<linearGradient id="gwPageL" x1="0" y1="0" x2="1" y2="1">' +
+                  '<stop offset="0" stop-color="#FFF6E2"/><stop offset="1" stop-color="#E5B455"/>' +
+                "</linearGradient>" +
+                '<linearGradient id="gwPageR" x1="1" y1="0" x2="0" y2="1">' +
+                  '<stop offset="0" stop-color="#FFF6E2"/><stop offset="1" stop-color="#F0C976"/>' +
+                "</linearGradient>" +
+              "</defs>" +
+              '<g class="gw-cover gw-cover-l">' +
+                '<path d="M160 60 C120 44 70 44 30 54 L30 168 C70 158 120 158 160 174 Z" fill="#122A44" stroke="#2E4A6B" stroke-width="2"/>' +
+              "</g>" +
+              '<g class="gw-cover gw-cover-r">' +
+                '<path d="M160 60 C200 44 250 44 290 54 L290 168 C250 158 200 158 160 174 Z" fill="#122A44" stroke="#2E4A6B" stroke-width="2"/>' +
+              "</g>" +
+              '<g class="gw-pages">' +
+                '<path d="M160 64 C124 50 78 50 40 58 L40 162 C78 154 124 154 160 168 Z" fill="url(#gwPageL)"/>' +
+                '<path d="M160 64 C196 50 242 50 280 58 L280 162 C242 154 196 154 160 168 Z" fill="url(#gwPageR)"/>' +
+                '<path d="M160 64 L160 168" stroke="#C08A2E" stroke-width="1.6" opacity=".55"/>' +
+                '<g class="gw-lines" stroke="#B9924F" stroke-width="2" opacity=".5" stroke-linecap="round">' +
+                  '<path d="M64 86h74"/><path d="M64 100h74"/><path d="M64 114h58"/>' +
+                  '<path d="M182 86h74"/><path d="M182 100h74"/><path d="M182 114h52"/>' +
+                "</g>" +
+              "</g>" +
+            "</svg>" +
+            '<div class="gw-beam"></div>' +
+            '<div class="gw-letters">' + letters() + "</div>" +
+          "</div>" +
+        "</div>" +
+
+        '<div class="gw-panel">' +
+          '<div class="gw-brand"><span class="gw-mark">قِرا</span></div>' +
+          "<h1 class=\"gw-title\">أهلاً بيك في قِرا</h1>" +
+          '<p class="gw-sub">افتح حساب المدرسة، أو ادخل كضيف في ثانية.</p>' +
+
+          '<div class="gw-roles" role="group" aria-label="نوع الدخول">' +
+            '<button class="gw-role on" data-role="teacher" aria-pressed="true"><b>معلّم / مدرسة</b><span>فحوص الفصل والتقارير</span></button>' +
+            '<button class="gw-role" data-role="parent" aria-pressed="false"><b>ولي أمر</b><span>متابعة طفل واحد</span></button>' +
+          "</div>" +
+
+          '<form class="gw-form" id="gwForm" novalidate>' +
+            '<label for="gwEmail">البريد الإلكتروني</label>' +
+            '<input class="input" id="gwEmail" type="email" autocomplete="email" placeholder="name@school.edu" dir="ltr">' +
+            '<label for="gwPass">كلمة المرور</label>' +
+            '<input class="input" id="gwPass" type="password" autocomplete="current-password" placeholder="••••••••" dir="ltr">' +
+            '<div class="gw-row">' +
+              '<button class="btn btn-primary btn-block" id="gwSubmit" type="submit">دخول</button>' +
+            "</div>" +
+            '<p class="tiny" id="gwMsg" role="status" aria-live="polite"></p>' +
+          "</form>" +
+
+          '<button class="btn btn-gold btn-block gw-guest" id="gwGuest">ادخل كضيف — من غير حساب</button>' +
+          '<p class="tiny gw-note">وضع الضيف بيحفظ كل حاجة على الجهاز بس. الحساب بيمزامن نتائج الفحص (مش الصوت) على السيرفر.</p>' +
+        "</div>" +
+      "</div>";
+
+    /* اختيار الدور */
+    document.querySelectorAll(".gw-role").forEach(function (b) {
+      b.addEventListener("click", function () {
+        document.querySelectorAll(".gw-role").forEach(function (x) {
+          x.classList.toggle("on", x === b);
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+      });
+    });
+
+    /* الدخول: مفيش سيرفر لسه — بنقول الحقيقة بدل ما نوهم */
+    document.getElementById("gwForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = (document.getElementById("gwEmail").value || "").trim();
+      var pass = document.getElementById("gwPass").value || "";
+      var msg = document.getElementById("gwMsg");
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = "اكتب بريد إلكتروني صحيح."; return; }
+      if (pass.length < 6) { msg.textContent = "كلمة المرور ٦ حروف على الأقل."; return; }
+      msg.textContent = "الحساب على السيرفر لسه مش متفعّل في النسخة دي. استخدم «ادخل كضيف» وهتلاقي كل حاجة شغالة على الجهاز.";
+    });
+
+    document.getElementById("gwGuest").addEventListener("click", function () {
+      document.body.classList.remove("gateway-on");
+      window.QiraApp.go("#/school");
+    });
+
+    /* حركة الدخول: الكتاب بيتفتح مرة واحدة، بعدها المشهد يهدى */
+    if (!reduce) {
+      var gw = document.getElementById("gw");
+      setTimeout(function () { gw.classList.add("lit"); }, 220);
+      setTimeout(function () { gw.classList.add("calm"); }, 2600);
+    } else {
+      document.getElementById("gw").classList.add("lit", "calm", "static");
+    }
+  }
+
+  window.QiraGateway = { view: view };
+})();
+
+</script>
+<script>
 /* children.js */
 /* أطفالي — ملفات الأطفال على نفس الجهاز */
 (function () {
@@ -3423,6 +3645,7 @@ window.PASSAGES = [
     if (h === "#/progress") return window.QiraReader.progress("");
     if (h === "#/start") return window.QiraReader.start();
     if (h === "#/practice") return window.QiraReader.practice();
+    if (h === "#/login") { if (window.QiraGateway) return window.QiraGateway.view(); return home(); }
     if (h === "#/read") return window.QiraReader.reader();
     if (h === "#/quiz") return window.QiraReader.quiz();
     if (h === "#/result") return window.QiraReader.result();
@@ -3695,6 +3918,75 @@ window.PASSAGES = [
       '<p class="tiny" style="margin-top:10px">الملخص بيتحسب من تواريخ الفحوص المحفوظة على الجهاز ده. الأرقام مؤشرات متابعة، مش تقييم للطالب ولا للمدرس.</p></div>';
   }
 
+
+  /* ---------- تقرير النهاردة ---------- */
+  function todayStats(rows) {
+    var t = new Date().toISOString().slice(0, 10);
+    var today = [];
+    rows.forEach(function (r) {
+      var idx = -1;
+      (r.checks || []).forEach(function (c, i) { if (c.d === t) idx = i; });
+      if (idx < 0) return;
+      var c = r.checks[idx];
+      var prev = idx > 0 ? r.checks[idx - 1] : null;
+      today.push({
+        row: r, c: c, prev: prev,
+        dAcc: prev ? Math.round((c.acc - prev.acc) * 10) / 10 : null,
+        dWpm: prev ? c.wcpm - prev.wcpm : null
+      });
+    });
+    today.sort(function (a, b) { return a.c.acc - b.c.acc; });
+    var weak = today.filter(function (x) { return x.c.risk !== "low"; });
+    return { list: today, weak: weak, students: today.length };
+  }
+
+  function todayCard(rows, classLabel) {
+    var t = todayStats(rows);
+    var rowsHtml = t.weak.slice(0, 6).map(function (x) {
+      var d = x.dAcc == null ? '<span class="tiny">أول فحص</span>'
+        : '<span class="wk-delta ' + (x.dAcc >= 0 ? "up" : "down") + '">' + (x.dAcc >= 0 ? "▲ " : "▼ ") + Math.abs(x.dAcc) + "</span>";
+      return "<tr><td><b>" + esc(x.row.name) + "</b></td><td>" + x.c.acc + "٪</td><td>" + x.c.wcpm + "</td><td>" + d + "</td>" +
+        "<td class='tiny'>" + esc(reasonFor(x.row)) + "</td></tr>";
+    }).join("");
+    return '<div class="card week-card" style="margin-top:16px"><div class="card-head"><h2 class="h3">تقرير النهاردة — ' + esc(classLabel) + "</h2>" +
+      '<span class="tiny">' + new Date().toISOString().slice(0, 10).split("-").reverse().join("/") + "</span></div>" +
+      '<div class="grid grid-3 week-grid">' +
+        '<div class="stat"><div class="k">فحوص النهاردة</div><div class="v">' + t.list.length + "</div><div class=\"s\">في الفصل ده</div></div>" +
+        '<div class="stat"><div class="k">طلاب اتفحصوا النهاردة</div><div class="v">' + t.students + "</div><div class=\"s\">من إجمالي الفصل</div></div>" +
+        '<div class="stat"><div class="k">محتاجين متابعة</div><div class="v">' + t.weak.length + "</div><div class=\"s\">مؤشر متوسط أو مرتفع</div></div>" +
+      "</div>" +
+      (t.weak.length
+        ? '<div class="table-wrap" style="margin-top:12px"><table class="rank-table"><thead><tr><th>الطالب</th><th>الدقة</th><th>السرعة</th><th>التغيّر</th><th>السبب</th></tr></thead><tbody>' + rowsHtml + "</tbody></table></div>"
+        : '<p class="muted" style="margin-top:12px">' + (t.list.length ? "كل اللي اتفحصوا النهاردة داخل المدى المتوقع." : "مفيش فحوص النهاردة لسه. أول فحص في اليوم بيظهر هنا فورًا.") + "</p>") +
+      '<p class="tiny" style="margin-top:10px">«التغيّر» مقارنة بالفحص اللي قبله لنفس الطالب. الأرقام مؤشرات متابعة، مش تشخيص.</p></div>';
+  }
+
+  /* ---------- تصدير واستيراد بيانات الجهاز ---------- */
+  function exportAll() {
+    var data = {};
+    ["qira.checks.v1", "qira.classes.v1", "qira.habits.v1", "qira.school.v1"].forEach(function (k) {
+      try { var v = localStorage.getItem(k); if (v) data[k] = JSON.parse(v); } catch (e) {}
+    });
+    var payload = { app: "qira", version: 1, exported_at: new Date().toISOString(), data: data };
+    var blob = new Blob([JSON.stringify(payload, null, 1)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "qira-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  function importAll(text) {
+    var obj = null;
+    try { obj = JSON.parse(text); } catch (e) { return { ok: false, msg: "الملف مش JSON صالح." }; }
+    if (!obj || obj.app !== "qira" || !obj.data) return { ok: false, msg: "ده مش ملف نسخة احتياطية من قِرا." };
+    var n = 0;
+    Object.keys(obj.data).forEach(function (k) {
+      if (!/^qira\./.test(k)) return;
+      try { localStorage.setItem(k, JSON.stringify(obj.data[k])); n++; } catch (e) {}
+    });
+    return { ok: true, msg: "اتحمّلت " + n + " مجموعة بيانات. الصفحة هتتحدث حالًا." };
+  }
+
   function school() {
     var m = meta();
     var classes = window.QiraStore.classes();
@@ -3827,9 +4119,21 @@ window.PASSAGES = [
           '<p class="tiny" style="margin-top:10px">الترتيب داخلي للأولوية، مش تقييم للطالب ومش تشخيص. الحدود المرجعية مبدئية وبتتعاير على بيانات حقيقية.</p>' +
         "</div>" +
 
+        todayCard(rows, classes[classId].label) +
+
         weekCard(rows, classes[classId].label) +
 
         compareHTML(classes, classId) +
+
+        '<div class="card" style="margin-top:16px"><div class="card-head"><h2 class="h3">بياناتك على الجهاز</h2>' +
+          '<span class="tiny">نسخة احتياطية تنقل الفصول والفحوص بين الأجهزة</span></div>' +
+          '<div class="class-actions">' +
+            '<button class="btn btn-ghost btn-sm" id="exportAll">' + A().icon("csv") + "تصدير نسخة (JSON)</button>" +
+            '<label class="btn btn-ghost btn-sm" for="importAll" style="cursor:pointer">استيراد نسخة</label>' +
+            '<input type="file" id="importAll" accept=".json,application/json" hidden>' +
+          "</div>" +
+          '<p class="tiny" id="importMsg" role="status" aria-live="polite" style="margin-top:8px"></p>' +
+          '<p class="tiny" style="margin-top:4px">الملف فيه فحوص الطلاب وأسماءهم. ابعته لنفسك أو حمّله على جهاز تاني واستورده هناك.</p></div>' +
 
         (unassessed.length ? '<div class="card" style="margin-top:14px"><div class="card-head"><h3>لسه ما اتفحصوش</h3><span class="tag mid">' + unassessed.length + "</span></div>" +
           '<div class="words-list">' + unassessed.map(function (r) { return '<span class="chip miss" style="text-decoration:none">' + esc(r.name) + "</span>"; }).join("") + "</div>" +
@@ -3983,6 +4287,22 @@ window.PASSAGES = [
         });
       });
     })();
+
+    var ex = document.getElementById("exportAll");
+    if (ex) ex.addEventListener("click", exportAll);
+    var im = document.getElementById("importAll");
+    if (im) im.addEventListener("change", function () {
+      var f = im.files && im.files[0];
+      if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () {
+        var res = importAll(rd.result);
+        var msg = document.getElementById("importMsg");
+        if (msg) msg.textContent = res.msg;
+        if (res.ok) setTimeout(function () { school(); }, 700);
+      };
+      rd.readAsText(f, "utf-8");
+    });
 
     var wk = document.getElementById("weekPdf");
     if (wk) wk.addEventListener("click", function () { printWeek(); });
