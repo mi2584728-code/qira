@@ -1402,6 +1402,19 @@ html[data-theme="dark"] .grad-gold{color:var(--gold)}
 body.dark .srv-note.ok{background:#123024;color:#A8E6C0;border-color:#1F5A3A}
 body.dark .srv-note.warn{background:#3A2A10;color:#F3D08A;border-color:#6B4E1E}
 
+/* الهيدر على الموبايل: مفيش كلمة بتتقطع */
+.nav a{white-space:nowrap}
+@media (max-width:520px){
+  .nav{gap:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{padding:7px 8px;font-size:13px}
+  .nav a.nav-cta{font-size:12.5px;padding:7px 10px}
+  .brand span{display:none}
+}
+@media (max-width:390px){
+  .nav a{padding:7px 6px;font-size:12.4px}
+}
+
 </style>
 </head>
 <body>
